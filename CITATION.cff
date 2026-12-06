@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Si usa este software, cite el trabajo como se indica."
+type: software
+title: "Triaje de phishing para mipymes: workflow con agentes de IA"
+abstract: >-
+  Workflow híbrido que combina anonimización, rasgos técnicos deterministas, un
+  agente basado en un modelo de lenguaje con prompt estructurado, validación
+  estricta, supervisión humana y auditoría sin contenido para el triaje de
+  correos sospechosos de phishing en una mipyme.
+authors:
+  - family-names: "Fonseca Sosa"
+    given-names: "Karla"
+    affiliation: "Universidad de las Ciencias Informáticas, La Habana, Cuba"
+    email: "sosakarla2703@gmail.com"
+    orcid: "https://orcid.org/0009-0001-1945-5780"
+year: 2026
+license: MIT
+keywords:
+  - ciberseguridad
+  - phishing
+  - modelos de lenguaje
+  - gobernanza ética
+  - automatización

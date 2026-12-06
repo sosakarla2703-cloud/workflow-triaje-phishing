@@ -1,0 +1,5 @@
+# El workflow, la demo y las pruebas usan solo la biblioteca estándar.
+# No se requieren paquetes externos.
+#
+# Para el modo --llm se usa urllib (biblioteca estándar) contra las APIs de
+# Anthropic u OpenAI; solo hace falta definir ANTHROPIC_API_KEY u OPENAI_API_KEY.

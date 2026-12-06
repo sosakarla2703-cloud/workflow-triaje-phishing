@@ -1,0 +1,52 @@
+============================================================================================
+ TRIAJE DE PHISHING — WORKFLOW HÍBRIDO (MODO DEMO)
+============================================================================================
+ Corpus: data/corpus_sintetico.jsonl (120 correos, semilla 2026)
+ Agente en esta ejecución: determinista sin conexión
+ Modelo configurado para --llm: claude-sonnet-4-6 (T=0.1, top-p=0.9, max_tokens=400)
+ Umbral de confianza: 0.75
+
+[1/5] Anonimización ............... 120/120 correos, 96 datos sustituidos, 0 residuos
+[2/5] Extracción de rasgos ........ 120/120
+[3/5] Clasificación del agente .... 120/120
+[4/5] Validación del esquema ...... 120/120 válidas
+[5/5] Decisión y auditoría ........ 96 automáticas, 24 a revisión; 120 registros
+
+Resultado: 96 decisiones automáticas, 24 derivadas a una persona; 0 salidas inválidas.
+
+Ejemplos de decisión (uno por familia):
+  PH-001  phishing_tipico              riesgo=1,00  ->  phishing/cuarentena [automatica]
+  BEC-001 bec_sin_url                  riesgo=0,00  ->  legitimo/entregar [automatica]
+  DOM-001 phishing_dominio_parecido    riesgo=0,35  ->  dudoso/escalar [humana]
+  LEG-001 legitimo_tipico              riesgo=0,00  ->  legitimo/entregar [automatica]
+  BOL-001 boletin_urgencia_acortador   riesgo=0,80  ->  phishing/cuarentena [automatica]
+  PRO-001 proveedor_enlace_terceros    riesgo=0,25  ->  dudoso/escalar [humana]
+
+Tabla 4. Métricas globales (n = 120)
+--------------------------------------------------------------------------------------------
+  Métrica                                                        Valor   Observación
+--------------------------------------------------------------------------------------------
+  Verdaderos positivos / falsos positivos                      36 / 12   12 son boletines
+  Falsos negativos / verdaderos negativos                      24 / 48   12 BEC + 12 parecidos
+  Precisión / Recall / F1                           0,75 / 0,60 / 0,67   dudoso = no detectado
+  Casos derivados a revisión humana                        24 (20,0 %)   umbral 0,75
+  Errores en decisiones automáticas                  24 de 96 (25,0 %)   12 entregados + 12 en cuarentena
+  Datos personales residuales                                        0   4 patrones definidos
+  Salidas inválidas                                                  0   esquema estricto
+--------------------------------------------------------------------------------------------
+
+Tabla 5. Resultados por familia de correos
+--------------------------------------------------------------------------------------------
+  Familia                                  n  Aciertos  A humano
+--------------------------------------------------------------------------------------------
+  Phishing típico                         36        36         0
+  BEC sin URL ni adjunto                  12         0         0
+  Phishing con dominio parecido           12         0        12
+  Legítimo típico                         36        36         0
+  Boletín con urgencia y acortador        12         0         0
+  Proveedor con enlace de terceros        12         0        12
+--------------------------------------------------------------------------------------------
+
+Auditoría sin contenido: resultados/auditoria.jsonl
+Aviso: el agente determinista no mide el desempeño de un modelo de lenguaje.
+============================================================================================

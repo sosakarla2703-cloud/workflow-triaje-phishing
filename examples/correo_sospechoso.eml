@@ -1,0 +1,21 @@
+From: Seguridad Bandec <seguridad@bandec-seguro.net>
+To: reportes@comercializadora-luna.cu
+Subject: URGENTE: su cuenta sera suspendida en 24 horas
+Date: Mon, 23 Nov 2026 09:14:00 -0500
+Received-SPF: fail (domain of seguridad@bandec-seguro.net does not designate permitted sender hosts)
+Authentication-Results: mx.comercializadora-luna.cu; dkim=fail; spf=fail
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Estimado cliente:
+
+Detectamos un acceso no reconocido a su cuenta. Su cuenta sera suspendida en
+24 horas si no confirma sus datos.
+
+Inicie sesion y confirme su contrasena aqui:
+http://185.23.9.4/acceso
+
+Titular: cliente7@example.com, CI 85031245678, telefono +53 55512345.
+
+Atentamente,
+Departamento de Seguridad
