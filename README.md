@@ -74,7 +74,7 @@ workflow-triaje-phishing/
   también usa la biblioteca estándar.
 
 ```bash
-git clone https://github.com/<usuario>/workflow-triaje-phishing.git
+git clone https://github.com/sosakarla2703-cloud/workflow-triaje-phishing.git
 cd workflow-triaje-phishing
 python --version
 ```
